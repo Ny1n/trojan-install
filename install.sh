@@ -12,7 +12,7 @@ fi
 mkdir -p /root/trojan
 cd /root/trojan
 
-#下载你自己Release备份的tar包，后面替换成你真实链接
+#下载Release的tar包
 wget https://github.com/Ny1n/trojan-install/releases/download/v1.16.0/trojan-1.16.0-linux-amd64.tar.xz
 tar xJf trojan-1.16.0-linux-amd64.tar.xz
 
