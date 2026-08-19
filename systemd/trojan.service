@@ -1,0 +1,9 @@
+[Unit]
+Description=Trojan Service
+After=network.target
+[Service]
+Type=simple
+ExecStart=/root/trojan/trojan /root/trojan/config.json
+Restart=on-failure
+[Install]
+WantedBy=multi-user.target
