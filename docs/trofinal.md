@@ -3,7 +3,7 @@
 本手册为学习实验用途，记录 Trojan‑1.16.0 服务端完整部署流程，包含Nginx回落伪装、证书、systemd后台自启。
 
 > 占位符说明：
-> `域名`：你的域名
+> `域名`：【域名】
 > `IP`：VPS公网IP
 > `pwd`：trojan服务密码
 
@@ -17,7 +17,7 @@ apt update && apt install nginx wget curl socat git -y
 
 ## 2. 下载 Trojan 1.16.0
 ```bash
-wget https://github.com/trojan‑gfw/trojan/releases/download/v1.16.0/trojan‑1.16.0‑linux‑amd64.tar.xz
+wget https://github.com/Ny1n/trojan-install/releases/download/mian/trojan-1.16.0-linux-amd64.tar.xz
 tar xJf trojan‑1.16.0‑linux‑amd64.tar.xz
 cd trojan‑1.16.0‑linux‑amd64
 cp trojan /root/trojan/
@@ -47,19 +47,19 @@ chmod +x /root/trojan/trojan
 ```bash
 curl https://get.acme.sh | sh
 source ~/.bashrc
-acme.sh --issue -d 域名 --webroot /var/www/html --installcert --key-file /root/trojan/server.key --fullchain-file /root/trojan/server.crt
+acme.sh --issue -d 【域名】 --webroot /var/www/html --installcert --key-file /root/trojan/server.key --fullchain-file /root/trojan/server.crt
 ```
 
 ## 5.Nginx 配置
 ```nginx
 server {
     listen 80;
-    server_name 域名;
+    server_name 【域名】;
     return 301 https://$host$request_uri;
 }
 server {
     listen 443 ssl;
-    server_name 域名;
+    server_name 【域名】;
     ssl_certificate /root/trojan/server.crt;
     ssl_certificate_key /root/trojan/server.key;
     location / {
